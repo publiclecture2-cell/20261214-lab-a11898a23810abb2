@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>뉴스룸</title>
+<style>
+:root { color: #222820; background: #f7f5ef; font: 17px/1.65 system-ui,sans-serif; }
+body { max-width: 62rem; margin: auto; padding: 1.2rem; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: clamp(2.2rem, 7vw, 4rem); }
+section { border-top: 2px solid #244938; padding: .6rem 0 1.4rem; }
+article { max-width: 42rem; margin: 1rem 0; }
+li { margin: .65rem 0; }
+button { font: inherit; font-size: .9rem; border: 1px solid #345141; border-radius: .25rem; padding: .25rem .55rem; margin: .25rem; color: #173e2b; background: white; }
+button:disabled { opacity: .55; }
+a { color: #24503a; overflow-wrap: anywhere; }
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 1rem 0; }
+p { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<h1>뉴스룸</h1>
+<p><a href="/video">영상 제작기</a></p>
+<p><a href="/motion/">부산오페라하우스 모션 카드뉴스</a></p>
+<p><a href="/admin">관리자 · 카드뉴스 편집</a></p>
+<p><a href="/card-news/">부산오페라하우스 카드뉴스 편집</a></p>
+<section><h2>자동 확인</h2><p id="schedule"></p></section>
+<section><h2>새 글</h2><ul id="new-items"></ul></section>
+<p id="message" role="status"></p>
+<section><h2>기사 초안</h2><ul id="drafts"></ul></section>
+<section><h2>기획기사</h2><ul id="articles"></ul><article id="reader"></article></section>
+<section><h2>취재 기록</h2><ul id="records"></ul></section>
+<script type="module">
+const byId = id => document.getElementById(id);
+let current = "";
+let cache = "";
+let state;
+function add(parent, tag, text) {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  parent.append(element);
+  return element;
+}
+function link(parent, label, target) {
+  if (typeof target !== "string" || !/^https?:\/\//i.test(target)) return;
+  const anchor = add(parent, "a", label);
+  anchor.href = target;
+  anchor.target = "_blank";
+  anchor.rel = "noopener";
+}
+function paragraph(parent, value) {
+  const p = add(parent, "p");
+  const references = /\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g;
+  let start = 0;
+  for (const match of value.matchAll(references)) {
+    p.append(value.slice(start, match.index));
+    link(p, match[1], match[2]);
+    start = match.index + match[0].length;
+  }
+  p.append(value.slice(start));
+}
+function show(article, scroll = true) {
+  const reader = byId("reader");
+  reader.replaceChildren();
+  add(reader, "h3", article.title);
+  if (article.image) {
+    const figure = add(reader, "figure");
+    const image = add(figure, "img");
+    image.src = "/asset/" + article.id + "/" + encodeURIComponent(article.image.filename);
+    image.alt = article.image.caption || "기사 이미지";
+    const caption = add(figure, "figcaption", article.image.caption || "");
+    link(caption, " 출처", article.image.source_url);
+  }
+  for (const block of article.body.split(/\n\s*\n/)) {
+    if (/^##\s/.test(block)) {
+      const [heading, ...body] = block.split("\n");
+      add(reader, "h3", heading.replace(/^##\s+/, ""));
+      if (body.length) paragraph(reader, body.join("\n"));
+    } else {
+      paragraph(reader, block);
+    }
+  }
+  link(reader, "원문 열기", article.url);
+  if (article.questions?.length) {
+    add(reader, "h3", "더 확인할 취재 질문");
+    const list = add(reader, "ol");
+    article.questions.forEach(question => add(list, "li", question));
+  }
+  if (scroll) reader.scrollIntoView({block: "start"});
+}
+function openArticle(id) {
+  const article = state.articles.find(row => row.id === id);
+  if (!article) return;
+  current = id;
+  show(article);
+}
+async function start(row, button) {
+  button.disabled = true;
+  try {
+    const response = await fetch("/api/planning", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({name: row.name})
+    });
+    const result = await response.json();
+    byId("message").textContent = response.ok ? result.status : result.error;
+    if (!response.ok) button.disabled = false;
+    await refresh();
+  } catch {
+    byId("message").textContent = "취재 요청을 보내지 못했습니다.";
+    button.disabled = false;
+  }
+}
+function render() {
+  for (const id of ["drafts", "articles", "records", "new-items"]) byId(id).replaceChildren();
+  if (!state.drafts.length) add(byId("drafts"), "li", "저장된 초안이 없습니다.");
+  for (const row of state.drafts) {
+    const li = add(byId("drafts"), "li");
+    const details = add(li, "details");
+    add(details, "summary", row.title);
+    add(details, "p", row.body);
+    link(details, "초안 원문", row.url);
+    const button = add(li, "button", "이 기사 심층기획");
+    button.disabled = !state.direction || row.status === "취재 중" || Boolean(row.article);
+    button.addEventListener("click", () => start(row, button));
+    if (row.status) add(li, "span", row.status);
+    if (row.article) add(li, "button", "기획기사 열기").onclick = () => openArticle(row.article);
+  }
+  if (!state.articles.length) add(byId("articles"), "li", "저장된 기획기사가 없습니다.");
+  for (const article of state.articles) {
+    add(add(byId("articles"), "li"), "button", article.title).onclick = () => openArticle(article.id);
+  }
+  const kst = value => new Intl.DateTimeFormat("ko-KR", {
+    timeZone: "Asia/Seoul", dateStyle: "medium", timeStyle: "short",
+  }).format(new Date(value));
+  const schedule = state.check;
+  const summary = state.next_check ? ["다음 확인 " + kst(state.next_check) + " (한국 시간)"] : ["공개 화면에 표시할 확인 일정이 없습니다."];
+  if (schedule.running) summary.push("두 목록 확인 중");
+  else if (schedule.finished) summary.push("최근 확인 " + kst(schedule.finished));
+  for (const [group, result] of Object.entries(schedule.workers || {})) {
+    if (result.error) summary.push(group + " · " + result.error);
+  }
+  byId("schedule").textContent = summary.join("\n");
+
+  if (!state.new_items.length) add(byId("new-items"), "li", "기록된 새 글이 없습니다.");
+  for (const item of state.new_items) {
+    const li = add(byId("new-items"), "li");
+    add(li, "span", item.source + " · " + item.published.slice(0, 10) + " · ");
+    link(li, item.title, item.url);
+  }
+  for (const group of ["소셜·블로그", "보도자료·공시"]) {
+    const section = add(byId("records"), "li");
+    add(section, "h3", group);
+    const list = add(section, "ul");
+    for (const record of state.records.filter(row => row.group === group)) {
+      const li = add(list, "li");
+      add(li, "span", record.source + " · ");
+      if (record.error) add(li, "span", record.status + " · " + record.error + " ");
+      if (record.title) {
+        if (record.error) add(li, "span", "마지막으로 확인한 글 ");
+        add(li, "span", record.published.slice(0, 10) + " · ");
+        link(li, record.title, record.url);
+      }
+      if (record.checked_at) add(li, "span", " · 중앙 확인 " + kst(record.checked_at));
+      if (record.article) add(li, "button", "기획기사 열기").onclick = () => openArticle(record.article);
+    }
+  }
+  const selected = state.articles.find(row => row.id === current);
+  if (selected) show(selected, false);
+}
+async function refresh() {
+  try {
+    const response = await fetch("/api/newsroom");
+    if (!response.ok) throw new Error();
+    const next = await response.text();
+    if (next === cache) return;
+    state = JSON.parse(next);
+    cache = next;
+    if (!state.direction) byId("message").textContent = "기획 방향을 정하면 심층기획을 시작할 수 있습니다.";
+    render();
+  } catch {
+    byId("message").textContent = "뉴스룸 데이터를 읽지 못했습니다.";
+  }
+}
+await refresh();
+setInterval(refresh, 3000);
+</script>
+</body>
+</html>

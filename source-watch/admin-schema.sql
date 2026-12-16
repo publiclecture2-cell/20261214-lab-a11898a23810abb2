@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS card_projects (
+    id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    data TEXT NOT NULL,
+    revision INTEGER NOT NULL DEFAULT 1,
+    updated TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS card_admin_sessions (
+    token_hash TEXT PRIMARY KEY,
+    expires INTEGER NOT NULL
+);

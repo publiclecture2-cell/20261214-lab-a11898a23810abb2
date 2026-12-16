@@ -1,0 +1,13 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; color: #edf4f8; background: #101a24; font-family: system-ui, sans-serif }
+body { margin: 0 }
+main { width: min(100%, 470px); margin: auto; padding: 20px 14px 28px }
+h1 { font-size: clamp(1.3rem,6vw,1.9rem); margin: 14px 0 3px }
+p { color: #aebfcb; margin: 0 0 12px }
+a { color: #c2e3f7 }
+video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #07121f }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 14px; font-size: .92rem }
+.download { color: #0f1f2a; background: #b6dcee; padding: 9px 13px; border-radius: 5px; text-decoration: none; font-weight: 700 }
+#versions { display: flex; gap: 8px; margin-bottom: 10px }
+#versions button { border: 1px solid #577184; border-radius: 5px; padding: 7px 12px; color: #d9eaf5; background: #192b39; font: inherit; cursor: pointer }
+#versions button[aria-pressed="true"] { color: #0e202c; background: #b6dcee }

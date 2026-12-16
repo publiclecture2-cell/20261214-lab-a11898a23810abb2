@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부산오페라하우스 카드뉴스 | 뉴스룸</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./editor.js"></script>
+</head>
+<body>
+<main>
+<header class="mast"><a href="/">← 뉴스룸</a><span>문화 · 카드뉴스</span></header>
+<div class="workspace">
+  <section class="viewer" aria-label="카드 보기">
+    <div id="frame"><article id="card" aria-label="카드"></article></div>
+    <nav aria-label="카드 순서"><button id="prev" type="button">← 이전</button><output id="page"></output><button id="next" type="button">다음 →</button></nav>
+  </section>
+  <section class="tools" aria-labelledby="editor-title">
+    <h1 id="editor-title">카드뉴스 편집</h1>
+    <p class="hint">문구를 눌러 편집하세요. 테두리를 끌어 옮기고 오른쪽 손잡이로 너비를 바꿀 수 있습니다.</p>
+    <label>글자 상자 <select id="box"></select></label>
+    <div class="fields">
+      <label>글자 크기 (px)<input id="size" type="number" min="18" max="180"></label>
+      <label>색상<input id="color" type="color"></label>
+      <label>굵기<select id="weight"><option value="400">보통</option><option value="600">약간 굵게</option><option value="700">굵게</option><option value="900">아주 굵게</option></select></label>
+      <label>정렬<select id="align"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label>
+    </div>
+    <div class="actions"><button id="undo">되돌리기</button><button id="reset">이 카드 처음 배치</button></div>
+    <div class="actions"><button id="save" class="primary">저장</button><button id="download">이 카드 PNG ↓</button></div>
+    <p id="status" role="status"></p>
+    <a class="source" href="https://www.yna.co.kr/view/AKR20261215083051051?section=culture/all" target="_blank" rel="noopener">연합뉴스 원문 ↗</a>
+  </section>
+</div>
+</main>
+</body>
+</html>

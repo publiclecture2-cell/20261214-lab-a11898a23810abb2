@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영상 제작기 | 뉴스룸</title><link rel="stylesheet" href="/video/style.css"><script type="module" src="/video/maker.js"></script></head>
+<body>
+<header class="top"><a href="/">← 뉴스룸</a><a href="/motion/">모션 카드뉴스 비교</a></header>
+<main>
+<h1>영상 제작기</h1>
+<div class="workspace">
+  <div class="viewer">
+    <canvas id="canvas" width="720" height="1280" aria-label="세로 영상 미리보기"></canvas>
+    <div class="row playback"><button id="play">미리보기 재생</button><output id="time">0:00</output><button id="save" class="primary">영상 저장</button></div>
+    <p id="output" hidden><a id="watch" target="_blank" rel="noopener">저장한 영상 열기</a> · <a id="download">내려받기</a></p>
+    <p id="status" role="status"></p>
+  </div>
+  <div class="editor">
+    <section class="panel">
+      <h2>기사 불러오기</h2>
+      <label>기사 주소 <input id="articleUrl" type="url" placeholder="https://" maxlength="2048"></label>
+      <label>기사 본문 <textarea id="articleBody" rows="4" maxlength="24000" placeholder="첫 줄에 기사 제목을 써도 됩니다."></textarea></label>
+      <div class="row"><button id="import">기사로 초안 만들기</button><button id="example">부산오페라하우스 예시</button><button id="fiction">가상 기사 예시</button></div>
+    </section>
+    <section class="panel">
+      <h2>영상 정보</h2>
+      <label>영상 제목 <input id="title" maxlength="150"></label>
+      <label>출처 제목 <input id="sourceTitle" maxlength="240"></label>
+      <label>원문 주소 <input id="url" type="url" maxlength="2048"></label>
+      <label class="check"><input id="fictionFlag" type="checkbox"> 실습용 가상 기사</label>
+    </section>
+    <section class="panel">
+      <h2>장면 편집</h2>
+      <nav id="scenes" class="row" aria-label="장면 목록"></nav>
+      <div class="row"><button id="earlier">← 앞 순서로</button><button id="later">뒤 순서로 →</button><button id="add">장면 추가</button><button id="remove">장면 삭제</button></div>
+      <label>장면 제목 <textarea id="heading" rows="2" maxlength="180"></textarea></label>
+      <label>대본 <textarea id="script" rows="3" maxlength="700"></textarea></label>
+      <button id="useScript">대본을 자막에 적용</button>
+      <label>화면 자막 <textarea id="caption" rows="2" maxlength="230"></textarea></label>
+      <label>장면 길이 (초) <input id="seconds" type="number" min="2" max="12" step="1"></label>
+      <p class="hint">무음 영상에는 장면 제목, 화면 자막과 원문 출처가 표시됩니다. 대본을 바꾸면 자막도 편집할 수 있습니다.</p>
+    </section>
+  </div>
+</div>
+</main></body></html>

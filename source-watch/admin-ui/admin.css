@@ -1,0 +1,42 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root { color-scheme: dark; font-family: system-ui, sans-serif; color: #edf4f7; background: #111b23 }
+body { margin: 0 }
+a { color: #a8ddf0 }
+.top, main { max-width: 1170px; margin: auto; padding: 0 clamp(14px, 4vw, 40px) }
+.top { display: flex; align-items: center; gap: 16px; padding-top: 16px; padding-bottom: 13px; border-bottom: 1px solid #374955; font-size: .9rem }
+.top button { margin-left: auto }
+.heading { margin: 22px 0 14px }
+h1 { font-size: clamp(1.4rem, 4vw, 2rem); margin: 0 }
+.heading p, .hint, #status { color: #beccd6; font-size: .9rem; line-height: 1.55 }
+.heading p { margin: 6px 0 }
+.panel { background: #1a2832; border: 1px solid #354958; border-radius: 12px; padding: 15px }
+.project { display: grid; gap: 12px }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end }
+.metadata label { flex: 1 1 240px }
+.workspace { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(300px,.85fr); gap: clamp(14px,4vw,36px); margin: 16px 0 35px; align-items: start }
+.viewer { max-width: 500px; width: 100%; justify-self: center }
+nav { display: flex; gap: 7px; padding-bottom: 8px }
+nav button { flex: 1 }
+nav button[aria-current] { color: #11222c; background: #b2ddef }
+#frame { position: relative; aspect-ratio: 4 / 5; background: #09141e; touch-action: pan-y }
+canvas { display: block; width: 100%; height: 100% }
+#selection { position: absolute; border: 2px solid #64d9ff; pointer-events: none; z-index: 1 }
+#selection button { position: absolute; pointer-events: auto; touch-action: none; min-height: 26px; min-width: 26px; padding: 1px; background: #b2eafa; color: #10202a; border: 1px solid #183748 }
+#move { top: 0; left: 0; cursor: move }
+#resize { bottom: 0; right: 0; cursor: nwse-resize }
+.arrangement { margin-top: 8px }
+.tools { display: grid; gap: 12px }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px }
+label { display: grid; gap: 5px; font-size: .86rem; color: #d2e3ec }
+input, select, button, textarea { border: 1px solid #536977; border-radius: 6px; min-height: 38px; min-width: 0; padding: 6px 8px; background: #111d26; color: inherit; font: inherit }
+input[type=color] { min-width: 55px; padding: 3px }
+textarea { resize: vertical; width: 100% }
+button { cursor: pointer; font-size: .86rem }
+button:disabled { opacity: .48; cursor: default }
+.primary { color: #10242b; background: #b9e5f2; font-weight: 700 }
+#status { margin: 0; min-height: 1.5em }
+.login { max-width: 430px; padding: 32px 16px }
+.login h1 { margin: 18px 0 }
+.login form { display: grid; gap: 12px }
+@media (max-width: 700px) { .workspace { grid-template-columns: minmax(0,1fr) } }

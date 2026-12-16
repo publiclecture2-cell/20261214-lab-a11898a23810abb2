@@ -1,0 +1,208 @@
+[
+  [
+    {
+      "label": "주제",
+      "text": "부산 북항  /  문화",
+      "x": 80,
+      "y": 112,
+      "w": 920,
+      "size": 38,
+      "weight": 700,
+      "color": "#f9ce91",
+      "align": "left"
+    },
+    {
+      "label": "제목",
+      "text": "부산오페라하우스\n준공 연기",
+      "x": 80,
+      "y": 210,
+      "w": 920,
+      "size": 100,
+      "weight": 900,
+      "color": "#ffffff",
+      "align": "left"
+    },
+    {
+      "label": "본문",
+      "text": "2027년 3월 말로 조정",
+      "x": 80,
+      "y": 485,
+      "w": 920,
+      "size": 49,
+      "weight": 600,
+      "color": "#ffffff",
+      "align": "left"
+    },
+    {
+      "label": "AI 표시",
+      "text": "AI 삽화",
+      "x": 80,
+      "y": 1780,
+      "w": 920,
+      "size": 32,
+      "weight": 600,
+      "color": "#e6edf3",
+      "align": "left"
+    }
+  ],
+  [
+    {
+      "label": "주제",
+      "text": "공사 일정",
+      "x": 80,
+      "y": 112,
+      "w": 920,
+      "size": 38,
+      "weight": 700,
+      "color": "#f9ce91",
+      "align": "left"
+    },
+    {
+      "label": "제목",
+      "text": "외벽·음향 점검에\n공사 기간 연장",
+      "x": 116,
+      "y": 252,
+      "w": 920,
+      "size": 90,
+      "weight": 700,
+      "color": "#ffda9b",
+      "align": "center"
+    },
+    {
+      "label": "본문",
+      "text": "외벽 정밀 시공과 자재 반입 지연,\n공연장 음향 검증에 시간이 필요합니다.",
+      "x": 80,
+      "y": 485,
+      "w": 920,
+      "size": 49,
+      "weight": 600,
+      "color": "#ffffff",
+      "align": "left"
+    },
+    {
+      "label": "AI 표시",
+      "text": "AI 삽화",
+      "x": 80,
+      "y": 1780,
+      "w": 920,
+      "size": 32,
+      "weight": 600,
+      "color": "#e6edf3",
+      "align": "left"
+    }
+  ],
+  [
+    {
+      "label": "주제",
+      "text": "시범공연",
+      "x": 80,
+      "y": 112,
+      "w": 920,
+      "size": 38,
+      "weight": 700,
+      "color": "#f9ce91",
+      "align": "left"
+    },
+    {
+      "label": "제목",
+      "text": "2027년 5월\n첫 시범공연",
+      "x": 80,
+      "y": 210,
+      "w": 920,
+      "size": 100,
+      "weight": 900,
+      "color": "#ffffff",
+      "align": "left"
+    },
+    {
+      "label": "본문",
+      "text": "부산시는 야외 오페라로\n시범공연을 시작할 계획입니다.",
+      "x": 80,
+      "y": 485,
+      "w": 920,
+      "size": 49,
+      "weight": 600,
+      "color": "#ffffff",
+      "align": "left"
+    },
+    {
+      "label": "AI 표시",
+      "text": "AI 삽화",
+      "x": 80,
+      "y": 1780,
+      "w": 920,
+      "size": 32,
+      "weight": 600,
+      "color": "#e6edf3",
+      "align": "left"
+    }
+  ],
+  [
+    {
+      "label": "주제",
+      "text": "개관 준비",
+      "x": 80,
+      "y": 112,
+      "w": 920,
+      "size": 38,
+      "weight": 700,
+      "color": "#f9ce91",
+      "align": "left"
+    },
+    {
+      "label": "제목",
+      "text": "2028년\n개관 기념 공연",
+      "x": 80,
+      "y": 210,
+      "w": 920,
+      "size": 100,
+      "weight": 900,
+      "color": "#ffffff",
+      "align": "left"
+    },
+    {
+      "label": "본문",
+      "text": "개관을 기념하는 창작 오페라\n등을 준비하고 있습니다.",
+      "x": 80,
+      "y": 485,
+      "w": 920,
+      "size": 49,
+      "weight": 600,
+      "color": "#ffffff",
+      "align": "left"
+    },
+    {
+      "label": "출처 제목",
+      "text": "연합뉴스 · 2026년 12월 15일\n부산오페라하우스 내년 3월 준공…\"세계적 극장 공동제작 협의\"(종합)",
+      "x": 80,
+      "y": 1518,
+      "w": 920,
+      "size": 34,
+      "weight": 700,
+      "color": "#f9ce91",
+      "align": "left"
+    },
+    {
+      "label": "원문 주소",
+      "text": "https://www.yna.co.kr/view/AKR20261215083051051?section=culture/all",
+      "x": 80,
+      "y": 1680,
+      "w": 920,
+      "size": 29,
+      "weight": 400,
+      "color": "#e6edf3",
+      "align": "left"
+    },
+    {
+      "label": "AI 표시",
+      "text": "AI 삽화",
+      "x": 80,
+      "y": 1780,
+      "w": 920,
+      "size": 32,
+      "weight": 600,
+      "color": "#e6edf3",
+      "align": "left"
+    }
+  ]
+]

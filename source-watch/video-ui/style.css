@@ -1,0 +1,27 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root { color-scheme: dark; color: #edf4f9; background: #111b24; font-family: system-ui,sans-serif }
+body { margin: 0 }
+main, .top { max-width: 1120px; margin: auto; padding: 0 clamp(12px,4vw,34px) }
+.top { display: flex; justify-content: space-between; padding-top: 16px; padding-bottom: 14px; border-bottom: 1px solid #394b5b; font-size: .92rem }
+a { color: #b5e1f5 }
+h1 { margin: 18px 0 14px; font-size: 1.65rem }
+h2 { margin: 0; font-size: 1.02rem }
+.workspace { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); gap: clamp(16px,4vw,36px); margin-bottom: 35px }
+.viewer { max-width: 385px; width: 100%; justify-self: center }
+canvas { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #0a1520 }
+.editor, .panel { display: grid; gap: 10px; align-content: start }
+.panel { padding: 14px; background: #1b2935; border: 1px solid #3a4d5e; border-radius: 9px }
+label { display: grid; gap: 5px; font-size: .86rem; color: #d0e0ec }
+.check { display: flex; align-items: center; gap: 7px }
+.row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px }
+.playback { margin-top: 10px; justify-content: space-between }
+input, textarea, button { min-width: 0; background: #111e29; color: inherit; border: 1px solid #587084; border-radius: 6px; font: inherit; padding: 6px 8px }
+input, button { min-height: 38px }
+textarea { resize: vertical }
+button { font-size: .86rem; cursor: pointer }
+button:disabled { opacity: .45; cursor: default }
+.primary, nav button[aria-current] { background: #b6e7f7; color: #142631; font-weight: 700 }
+.hint, #status, #output { color: #c0d2e0; font-size: .88rem }
+.hint { margin: 0 }
+@media(max-width:720px) { .workspace { grid-template-columns: minmax(0,1fr) } }

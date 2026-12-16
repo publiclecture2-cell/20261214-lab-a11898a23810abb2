@@ -1,0 +1,12 @@
+{
+  "name": "newsroom-motion-cards",
+  "private": true,
+  "scripts": {
+    "render": "node export.cjs",
+    "render:revised": "node export.cjs --revised"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "playwright": "1.66.0"
+  }
+}

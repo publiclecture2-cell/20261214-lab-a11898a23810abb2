@@ -1,0 +1,12 @@
+{
+  "title": "부산오페라하우스 준공 연기",
+  "sourceTitle": "부산오페라하우스 내년 3월 준공…\"세계적 극장 공동제작 협의\"(종합)",
+  "url": "https://www.yna.co.kr/view/AKR20261215083051051?section=culture/all",
+  "fiction": false,
+  "scenes": [
+    {"heading":"부산오페라하우스\n준공 연기","script":"부산시는 오페라하우스 준공 시점을 2027년 3월 말로 변경했습니다.","caption":"2027년 3월 말 준공 예정","seconds":5,"image":"/card-news/assets/card-1.webp"},
+    {"heading":"공사 기간을\n늘린 이유","script":"외벽 정밀 시공과 자재 반입 지연, 공연장 음향 검증에 시간이 필요합니다.","caption":"외벽 시공·자재 반입·음향 검증","seconds":6,"image":"/card-news/assets/card-2.webp"},
+    {"heading":"2027년 5월\n시범공연","script":"부산시는 야외 오페라로 시범공연을 시작할 계획입니다.","caption":"첫 시범공연은 야외 오페라","seconds":5,"image":"/card-news/assets/card-3.webp"},
+    {"heading":"2028년\n개관 기념 공연","script":"개관 기념 창작 오페라 등을 준비하고 있습니다.","caption":"개관을 기념하는 창작 오페라 준비","seconds":7,"image":"/card-news/assets/card-4.webp"}
+  ]
+}
